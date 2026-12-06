@@ -51,4 +51,20 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+    // Retrofit & Gson Converter (Networking REST API)
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+
+    // OkHttp Logging Interceptor (Debugging HTTP Request/Response & JWT Header)
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
+
+    // Navigation Compose
+    implementation("androidx.navigation:navigation-compose:2.8.5")
+
+    // ViewModel Compose
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
+
+    // Material Icons Extended (Ikon tambahan untuk UI CRUDS & Search)
+    implementation("androidx.compose.material:material-icons-extended:1.7.6")
 }
