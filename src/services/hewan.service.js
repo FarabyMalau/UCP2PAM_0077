@@ -1,11 +1,13 @@
 const { db } = require('../models');
 
 class HewanService {
-  static async create(payload) {
+  static async create(payload, userId) {
     const t = await db.sequelize.transaction();
     try {
-      const hewan = await db.Hewan.create(payload, { transaction: t });
-      
+      const hewan = await db.Hewan.create(
+        { ...payload, userId },
+        { transaction: t }
+      );
       await t.commit();
       return hewan;
     } catch (error) {
@@ -14,25 +16,27 @@ class HewanService {
     }
   }
 
-  static async getAll() {
+  static async getAll(userId) {
     return await db.Hewan.findAll({
+      where: { userId },
       order: [['createdAt', 'DESC']]
     });
   }
 
-  static async getById(id, transaction = null) {
-    const hewan = await db.Hewan.findByPk(id, { transaction });
-    if (!hewan) throw new Error('Hewan tidak ditemukan');
+  static async getById(id, userId, transaction = null) {
+    const hewan = await db.Hewan.findOne({
+      where: { id, userId },
+      transaction
+    });
+    if (!hewan) throw new Error('Hewan tidak ditemukan atau Anda tidak memiliki akses');
     return hewan;
   }
 
-  static async update(id, payload) {
+  static async update(id, payload, userId) {
     const t = await db.sequelize.transaction();
     try {
-      const hewan = await this.getById(id, t); 
-      
+      const hewan = await this.getById(id, userId, t);
       const updatedHewan = await hewan.update(payload, { transaction: t });
-      
       await t.commit();
       return updatedHewan;
     } catch (error) {
@@ -41,12 +45,11 @@ class HewanService {
     }
   }
 
-  static async delete(id) {
+  static async delete(id, userId) {
     const t = await db.sequelize.transaction();
     try {
-      const hewan = await this.getById(id, t);
+      const hewan = await this.getById(id, userId, t);
       await hewan.destroy({ transaction: t });
-      
       await t.commit();
       return { message: 'Data hewan berhasil dihapus' };
     } catch (error) {
